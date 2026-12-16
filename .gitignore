@@ -1,0 +1,6 @@
+# Never commit private admin credentials, private DB, or automatic backups
+admin_studio/data/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
