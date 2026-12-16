@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 3: Modern Precision Bento | 株式会社河津精機製作所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EFF2F6;
+      --surface: #FFFFFF;
+      --navy: #0F233C;
+      --cobalt: #2563EB;
+      --orange: #E05A1B;
+      --ink: #0F172A;
+      --muted: #5B6B7F;
+      --line: #DFE5EE;
+      --radius: 16px;
+      --sans: 'Inter', 'Noto Sans JP', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink);
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Clean Top Bar */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(239, 242, 246, 0.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(223, 229, 238, 0.8);
+    }
+    .header-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; color: var(--navy); }
+    .brand-pill {
+      padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff;
+      font-size: 0.68rem; font-weight: 600;
+    }
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a {
+      padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 500; color: var(--muted);
+      transition: all 0.2s;
+    }
+    .nav a:hover { background: #fff; color: var(--navy); }
+    .nav a.cta { background: var(--cobalt); color: #fff; font-weight: 600; }
+    .nav a.cta:hover { background: #1D4ED8; }
+
+    /* Hero Bento Grid */
+    .hero-bento { padding: 28px 0 48px; }
+    .bento-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 16px;
+    }
+    .bento-main {
+      background: linear-gradient(135deg, #0F233C 0%, #193860 100%);
+      color: #fff; border-radius: var(--radius); padding: 48px 44px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .bento-main::after {
+      content: ''; position: absolute; right: -80px; bottom: -80px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
+    }
+    .badge-soft {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); font-size: 0.72rem; color: #DBEAFE; margin-bottom: 22px;
+    }
+    .bento-main h1 { font-size: clamp(1.9rem, 3.3vw, 2.75rem); line-height: 1.28; margin: 0 0 18px; position: relative; z-index: 1; }
+    .bento-main p { color: #CBD5E1; font-size: 0.94rem; max-width: 560px; margin: 0 0 30px; position: relative; z-index: 1; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .btn-accent {
+      padding: 13px 24px; border-radius: 10px; background: var(--orange); color: #fff;
+      font-weight: 600; font-size: 0.88rem;
+    }
+    .btn-white {
+      padding: 13px 22px; border-radius: 10px; background: rgba(255,255,255,0.12); color: #fff;
+      font-weight: 600; font-size: 0.88rem; border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .bento-side { display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+    .bento-photo {
+      border-radius: var(--radius); overflow: hidden; background: var(--navy);
+      min-height: 240px; position: relative;
+    }
+    .bento-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .bento-mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mini-tile {
+      background: var(--surface); border-radius: var(--radius); padding: 20px;
+      border: 1px solid var(--line);
+    }
+    .mini-val { font-size: 1.35rem; font-weight: 700; color: var(--navy); display: block; }
+    .mini-lbl { font-size: 0.74rem; color: var(--muted); }
+
+    /* Bento Sections */
+    .section { padding: 36px 0; }
+    .sec-bar {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+      margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .sec-bar h2 { margin: 4px 0 0; font-size: 1.55rem; color: var(--navy); }
+    .sec-kicker { font-size: 0.7rem; color: var(--cobalt); font-weight: 700; letter-spacing: 0.1em; }
+
+    /* Bento Sample Cards */
+    .sample-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .s-card {
+      background: var(--surface); border-radius: var(--radius); padding: 10px;
+      border: 1px solid var(--line); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .s-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15, 35, 60, 0.08); }
+    .s-img { border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; position: relative; }
+    .s-img img { width: 100%; height: 100%; object-fit: cover; }
+    .s-chip {
+      position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92); color: var(--navy); font-size: 0.66rem; font-weight: 700;
+    }
+    .s-body { padding: 12px 6px 6px; }
+    .s-body h3 { margin: 0 0 6px; font-size: 0.88rem; color: var(--navy); line-height: 1.4; }
+    .s-meta { font-size: 0.72rem; color: var(--muted); }
+
+    /* 3-Tile Company Bento */
+    .company-bento { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .tile {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+    }
+    .tile-dark { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tile h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .tile p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .tile-dark p { color: #CBD5E1; }
+
+    /* Modern Split RFQ Bento */
+    .rfq-bento { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; padding-bottom: 84px; }
+    .rfq-left {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px;
+    }
+    .rfq-right {
+      background: var(--navy); color: #fff; border-radius: var(--radius); padding: 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .email-box {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px; padding: 18px; margin: 18px 0; font-size: 1.02rem; color: #fff;
+    }
+
+    .demo-switcher {
+      position: fixed; right: 20px; bottom: 20px; z-index: 999;
+      background: rgba(15, 35, 60, 0.94); backdrop-filter: blur(12px);
+      padding: 8px; border-radius: 999px; display: flex; gap: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.16);
+    }
+    .demo-switcher a { padding: 7px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: #CBD5E1; }
+    .demo-switcher a.current { background: var(--cobalt); color: #fff; }
+
+    @media (max-width: 960px) {
+      .bento-hero-grid, .company-bento, .rfq-bento { grid-template-columns: 1fr; }
+      .sample-bento { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .sample-bento { grid-template-columns: 1fr; }
+      .bento-main { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-pill mono">1948</span>
+        株式会社河津精機製作所
+      </a>
+      <nav class="nav">
+        <a href="#samples">加工実績</a>
+        <a href="#company">会社・強み</a>
+        <a href="#rfq" class="cta">お見積り依頼</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-bento">
+      <div class="bento-hero-grid">
+        <div class="bento-main">
+          <div>
+            <div class="badge-soft mono">PRECISION CNC · TOKYO KOMAE · 2 PLANTS</div>
+            <h1>図面1枚から、高精度な<br>金属加工をスマートに。</h1>
+            <p>SUS・S45C・FC250・HCの精密切削から専用治具・熱処理・表面処理・ステンレス溶接構造・組立まで。試作1個から中量産まで一貫対応します。</p>
+          </div>
+          <div class="hero-btns">
+            <a href="#rfq" class="btn-accent">図面送付・お見積り依頼 →</a>
+            <a href="#samples" class="btn-white">加工実績を見る</a>
+          </div>
+        </div>
+        <div class="bento-side">
+          <div class="bento-photo">
+            <img src="../images/4.jpg" alt="Kawadu Workshop">
+          </div>
+          <div class="bento-mini-row">
+            <div class="mini-tile"><span class="mini-val mono">±0.005</span><span class="mini-lbl">最小加工公差 (mm)</span></div>
+            <div class="mini-tile"><span class="mini-val mono">24h</span><span class="mini-lbl">最短見積回答</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="samples">
+      <div class="sec-bar">
+        <div>
+          <span class="sec-kicker mono">SAMPLE PARTS GALLERY</span>
+          <h2>加工実績・製品サンプル</h2>
+        </div>
+        <span class="mono" style="font-size:0.78rem; color:var(--muted);">SUS · S45C · FC250 · HC · AL · BRASS</span>
+      </div>
+      <div class="sample-bento">
+        <div class="s-card">
+          <div class="s-img"><img src="../images/1.jpg" alt="SUS"><span class="s-chip mono">SUS / ACTUAL</span></div>
+          <div class="s-body"><h3>精密多穴フランジ・ハウジング</h3><div class="s-meta mono">SUS304 · ±0.005mm</div></div>
+        </div>
+        <div class="s-card">
+          <div class="s-img"><img src="../images/2.jpg" alt="FC250"><span class="s-chip mono">FC250 / ACTUAL</span></div>
+          <div class="s-body"><h3>専用治具・異形鋳物ハウジング</h3><div class="s-meta mono">FC250 · ±0.008mm</div></div>
+        </div>
+        <div class="s-card">
+          <div class="s-img"><img src="../assets/images/part-s45c-shaft.jpg" alt="S45C"><span class="s-chip mono">S45C</span></div>
+          <div class="s-body"><h3>精密段付きドライブシャフト</h3><div class="s-meta mono">S45C · ±0.005mm</div></div>
+        </div>
+        <div class="s-card">
+          <div class="s-img"><img src="../assets/images/part-hc-rod.jpg" alt="HC"><span class="s-chip mono">HC</span></div>
+          <div class="s-body"><h3>硬質クロム精密ピストンロッド</h3><div class="s-meta mono">HC · Ra 0.2</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="company">
+      <div class="sec-bar">
+        <div>
+          <span class="sec-kicker mono">WHY KAWADU SEIKI</span>
+          <h2>選ばれる理由と2工場体制</h2>
+        </div>
+      </div>
+      <div class="company-bento">
+        <div class="tile">
+          <h3>専用治具から量産まで</h3>
+          <p>難削材・異形鋳物でも自社で専用治具を設計製作。安定したミクロン精度を実現します。</p>
+        </div>
+        <div class="tile">
+          <h3>溶接・表面処理・組立一貫</h3>
+          <p>熱処理・硬質クロム・ステンレス溶接構造・ユニット組立まで完成品でお届けします。</p>
+        </div>
+        <div class="tile tile-dark">
+          <h3>1948年創業・東京狛江2工場</h3>
+          <p>本社工場（岩戸北）・和泉工場（中和泉）の2拠点。お客様にとことん寄り添う誠実なものづくり。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rfq">
+      <div class="rfq-bento">
+        <div class="rfq-left">
+          <span class="sec-kicker mono">WORKFLOW</span>
+          <h2 style="margin:6px 0 12px; font-size:1.35rem; color:var(--navy);">図面送付から納品まで5ステップ</h2>
+          <p style="font-size:0.88rem; color:var(--muted); margin:0;">01 図面送付（PDF/DXF/STEP/IGES） → 02 24時間以内見積 → 03 精密加工 → 04 品質検査 → 05 厳重梱包・納品。</p>
+        </div>
+        <div class="rfq-right">
+          <div>
+            <span class="sec-kicker mono" style="color:#93C5FD;">DIRECT RFQ</span>
+            <h3 style="margin:6px 0 0; font-size:1.25rem;">図面データの直接送付先</h3>
+            <div class="email-box mono">ngochaitrandinh@gmail.com</div>
+          </div>
+          <div style="font-size:0.82rem; color:#CBD5E1;">お電話窓口（和泉工場）：<span class="mono">03-3489-4448</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="demo-switcher" aria-label="Demo Switcher">
+    <a href="index.html">So sánh 3 mẫu</a>
+    <a href="demo-1-minimal.html">Demo 1: Minimal</a>
+    <a href="demo-2-dark.html">Demo 2: Dark</a>
+    <a href="demo-3-bento.html" class="current">Demo 3: Bento</a>
+    <a href="../index.html">Bản hiện tại</a>
+  </nav>
+</body>
+</html>

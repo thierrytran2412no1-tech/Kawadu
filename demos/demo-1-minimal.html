@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 1: Tokyo Architectural Minimal | 株式会社河津精機製作所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --ink: #0B192C;
+      --ink-soft: #435368;
+      --muted: #76869B;
+      --line: #E2E7EE;
+      --accent: #C8521A;
+      --blue: #1D4ED8;
+      --serif: 'Shippori Mincho', serif;
+      --sans: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+    /* Floating Glass Header */
+    .header {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      padding: 0 20px;
+    }
+    .header-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 66px;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 231, 238, 0.9);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(11, 25, 44, 0.05);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200, 82, 26, 0.14);
+    }
+    .brand-title { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; }
+    .brand-en { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.12em; display: block; }
+    .nav { display: flex; align-items: center; gap: 28px; font-size: 0.84rem; font-weight: 500; color: var(--ink-soft); }
+    .nav a:hover { color: var(--ink); }
+    .nav-btn {
+      padding: 9px 20px; border-radius: 999px;
+      background: var(--ink); color: #fff; font-size: 0.82rem; font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .nav-btn:hover { background: var(--accent); transform: translateY(-1px); color: #fff; }
+
+    /* Split Architectural Hero */
+    .hero { padding: 56px 0 88px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; letter-spacing: 0.14em; color: var(--accent);
+      text-transform: uppercase; font-weight: 600; margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: 0.02em;
+      margin: 0 0 24px;
+      color: var(--ink);
+    }
+    .hero-desc {
+      font-size: 0.96rem; color: var(--ink-soft); max-width: 520px; margin: 0 0 34px;
+    }
+    .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+    .btn-dark {
+      padding: 15px 30px; border-radius: 999px; background: var(--ink); color: #fff;
+      font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 10px;
+      transition: all 0.25s;
+    }
+    .btn-dark:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-ghost {
+      padding: 15px 28px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+      color: var(--ink); font-weight: 600; font-size: 0.9rem; transition: all 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line); padding-top: 24px; gap: 16px;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 600; color: var(--ink); display: block; }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); }
+
+    .hero-visual { position: relative; }
+    .hero-frame {
+      border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 4.4;
+      box-shadow: 0 28px 60px rgba(11, 25, 44, 0.14);
+      position: relative; background: var(--ink);
+    }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-float-card {
+      position: absolute; left: -24px; bottom: 28px;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px;
+      box-shadow: 0 16px 36px rgba(11, 25, 44, 0.1);
+      max-width: 260px;
+    }
+    .float-tag { font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; font-weight: 600; }
+    .float-val { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-top: 4px; }
+
+    /* Editorial Sections */
+    .section { padding: 92px 0; border-top: 1px solid var(--line); }
+    .section-white { background: var(--surface); }
+    .sec-head {
+      display: grid; grid-template-columns: 280px 1fr; gap: 40px;
+      margin-bottom: 52px; align-items: end;
+    }
+    .sec-kicker { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--accent); font-weight: 600; }
+    .sec-title {
+      font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 600; margin: 8px 0 0; line-height: 1.35;
+    }
+    .sec-lead { margin: 0; font-size: 0.94rem; color: var(--ink-soft); max-width: 620px; }
+
+    /* Architectural 4-col hairline grid */
+    .pillars {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface);
+    }
+    .pillar {
+      padding: 32px 26px; border-right: 1px solid var(--line);
+      transition: background 0.25s;
+    }
+    .pillar:last-child { border-right: none; }
+    .pillar:hover { background: #FAFBFD; }
+    .pillar-num { font-size: 0.72rem; color: var(--muted); display: block; margin-bottom: 18px; }
+    .pillar h3 { font-size: 1.02rem; margin: 0 0 10px; font-weight: 700; }
+    .pillar p { font-size: 0.84rem; color: var(--ink-soft); margin: 0; line-height: 1.7; }
+
+    /* Sample Showcase */
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+    .pill {
+      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line);
+      background: #fff; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);
+    }
+    .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11, 25, 44, 0.08); }
+    .card-img { aspect-ratio: 4 / 3; overflow: hidden; position: relative; background: #EEF1F5; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(11, 25, 44, 0.82); color: #fff; font-size: 0.65rem;
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .card-body { padding: 16px; }
+    .card-body h4 { margin: 0 0 8px; font-size: 0.9rem; line-height: 1.4; }
+    .card-meta { font-size: 0.74rem; color: var(--muted); }
+
+    /* Genba + Quote Banner */
+    .genba-split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .genba-img { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; }
+    .genba-img img { width: 100%; height: 100%; object-fit: cover; }
+    .quote-text {
+      font-family: var(--serif); font-size: 1.35rem; line-height: 1.7;
+      margin: 0 0 18px; color: var(--ink);
+    }
+
+    /* Minimal RFQ Band */
+    .rfq-band {
+      background: var(--ink); color: #fff; border-radius: 20px;
+      padding: 56px 48px; display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+    }
+    .rfq-band h2 { font-family: var(--serif); margin: 8px 0 10px; font-size: 1.85rem; font-weight: 600; }
+    .rfq-band p { margin: 0; color: #B4C3D4; font-size: 0.9rem; }
+    .rfq-email-pill {
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 16px 26px; border-radius: 999px; background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2); font-size: 1rem; color: #fff;
+    }
+
+    /* Floating Demo Switcher */
+    .demo-switcher {
+      position: fixed; right: 20px; bottom: 20px; z-index: 999;
+      background: rgba(11, 25, 44, 0.92); backdrop-filter: blur(12px);
+      padding: 8px; border-radius: 999px; display: flex; gap: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); border: 1px solid rgba(255,255,255,0.15);
+    }
+    .demo-switcher a {
+      padding: 7px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      color: #CBD5E1; transition: all 0.2s;
+    }
+    .demo-switcher a:hover { color: #fff; }
+    .demo-switcher a.current { background: var(--accent); color: #fff; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sec-head, .genba-split { grid-template-columns: 1fr; }
+      .pillars, .gallery { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+      .hero-float-card { left: 16px; bottom: 16px; }
+    }
+    @media (max-width: 600px) {
+      .pillars, .gallery { grid-template-columns: 1fr; }
+      .rfq-band { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-bar">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <span class="brand-title">株式会社河津精機製作所</span>
+          <span class="brand-en mono">KAWADU SEIKI — TOKYO SINCE 1948</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="#strengths">強み・理念</a>
+        <a href="#samples">加工実績</a>
+        <a href="#genba">現場・工場</a>
+        <a href="#rfq" class="nav-btn">図面見積り・相談</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow mono">Precision Monozukuri · Komae, Tokyo</div>
+          <h1>図面一枚に宿る、<br>ミクロンの対話と<br>七十八年の誠実。</h1>
+          <p class="hero-desc">
+            1948年創業。東京都狛江市の2工場体制で、SUS・S45C・FC250・HCの精密切削から専用治具製作、ステンレス溶接構造、組立まで一貫対応いたします。
+          </p>
+          <div class="hero-cta-row">
+            <a href="#rfq" class="btn-dark">図面送付・お見積り依頼 →</a>
+            <a href="#samples" class="btn-ghost">加工実績を見る</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="stat-num mono">±0.005mm</span><span class="stat-lbl">最小加工公差</span></div>
+            <div><span class="stat-num mono">Since 1948</span><span class="stat-lbl">創業75年超の信頼</span></div>
+            <div><span class="stat-num mono">24h</span><span class="stat-lbl">最短お見積り回答</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="../assets/images/hero-cnc.jpg" alt="Precision CNC">
+          </div>
+          <div class="hero-float-card">
+            <div class="float-tag mono">ACTUAL PRODUCTION</div>
+            <div class="float-val">試作1個〜中量産・専用治具まで一貫製作</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="strengths">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker mono">01 / PHILOSOPHY &amp; STRENGTHS</span>
+            <h2 class="sec-title">お客様にとことん寄り添う<br>一貫加工体制</h2>
+          </div>
+          <p class="sec-lead">単なる切削加工にとどまらず、熱処理・表面処理・ステンレス溶接構造・組立まで。常に考え、常にカイゼンを習慣化し、一生おつきあいできるパートナーを目指します。</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar-num mono">01</span>
+            <h3>±0.005mm 高精度切削</h3>
+            <p>SUS・S45C・FC250・HC等の難削材・鋳物も専用治具と精密NC加工で安定仕上げ。</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num mono">02</span>
+            <h3>試作1個〜中量産</h3>
+            <p>研究開発用の単品からリピート量産まで、2工場連携で柔軟・短納期に対応します。</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num mono">03</span>
+            <h3>溶接・表面処理・組立</h3>
+            <p>TIGステンレス溶接構造や硬質クロム・熱処理・ユニット組立までワンストップ対応。</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num mono">04</span>
+            <h3>1948年創業の安心感</h3>
+            <p>東京都狛江市に本社・和泉の2拠点。図面段階からのVA/VE提案もお任せください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="samples">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker mono">02 / SELECTED WORKS</span>
+            <h2 class="sec-title">加工実績サンプル</h2>
+          </div>
+          <p class="sec-lead">材質別の代表的な製作事例です。クリックで高精細ズーム表示に対応します。</p>
+        </div>
+        <div class="filter-pills">
+          <span class="pill active">すべて</span>
+          <span class="pill">SUS</span>
+          <span class="pill">S45C</span>
+          <span class="pill">FC250</span>
+          <span class="pill">HC</span>
+          <span class="pill">アルミ</span>
+        </div>
+        <div class="gallery">
+          <div class="card">
+            <div class="card-img"><img src="../images/1.jpg" alt="SUS"><span class="card-badge mono">SUS / ACTUAL</span></div>
+            <div class="card-body"><h4>精密多穴フランジ・ハウジング</h4><div class="card-meta mono">SUS304 · ±0.005mm · Ø150mm</div></div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="../images/2.jpg" alt="FC250"><span class="card-badge mono">FC250 / ACTUAL</span></div>
+            <div class="card-body"><h4>専用治具・異形鋳物ハウジング</h4><div class="card-meta mono">FC250 · ±0.008mm · 治具一貫</div></div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="../assets/images/part-s45c-shaft.jpg" alt="S45C"><span class="card-badge mono">S45C</span></div>
+            <div class="card-body"><h4>精密段付きドライブシャフト</h4><div class="card-meta mono">S45C · ±0.005mm · 円筒研削</div></div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="../assets/images/part-hc-rod.jpg" alt="HC"><span class="card-badge mono">HC</span></div>
+            <div class="card-body"><h4>硬質クロム精密ピストンロッド</h4><div class="card-meta mono">HC · Ra 0.2 · 鏡面仕上げ</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="genba">
+      <div class="container genba-split">
+        <div class="genba-img"><img src="../images/4.jpg" alt="Genba"></div>
+        <div>
+          <span class="sec-kicker mono">03 / GENBA &amp; TEAM</span>
+          <p class="quote-text">「常に謙虚に、常に感謝し、共に学び能力を磨き続ける。相手を尊重して助け合う組織。」</p>
+          <p class="hero-desc" style="margin-bottom: 0;">東京都狛江市 本社工場（岩戸北）・和泉工場（中和泉）の2拠点、23名の精鋭チームが図面確認から最終検査まで責任を持って対応します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rfq">
+      <div class="container">
+        <div class="rfq-band">
+          <div>
+            <span class="sec-kicker mono" style="color:#F3A57C;">04 / CONTACT &amp; RFQ</span>
+            <h2>まずは図面1枚から、お気軽にご相談ください。</h2>
+            <p>PDF / DXF / STEP / IGES対応 ・ お電話窓口（和泉工場）：03-3489-4448</p>
+          </div>
+          <a href="mailto:ngochaitrandinh@gmail.com" class="rfq-email-pill mono">ngochaitrandinh@gmail.com ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="demo-switcher" aria-label="Demo Switcher">
+    <a href="index.html">So sánh 3 mẫu</a>
+    <a href="demo-1-minimal.html" class="current">Demo 1: Minimal</a>
+    <a href="demo-2-dark.html">Demo 2: Dark</a>
+    <a href="demo-3-bento.html">Demo 3: Bento</a>
+    <a href="../index.html">Bản hiện tại</a>
+  </nav>
+</body>
+</html>
